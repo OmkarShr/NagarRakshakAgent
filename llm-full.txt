@@ -20464,7 +20464,11 @@ result.",
 },
 "BaseLlm": {
 "description": "The BaseLLM class.\n\nAttributes:\n
+<<<<<<< HEAD
 model: The name of the LLM, e.g. gemini-1.5-flash or gemini-1.5-flash-001.",
+=======
+model: The name of the LLM, e.g. gemini-2.5-flash or gemini-2.5-flash-001.",
+>>>>>>> dfc6f9a (Initial commit of Nagar Rakshak Agent)
 "properties": {
 "model": {
 "title": "Model",
@@ -28270,11 +28274,19 @@ pydantic model google.adk.models.BaseLlm¶
 Bases: BaseModel
 The BaseLLM class.
 model¶
+<<<<<<< HEAD
 The name of the LLM, e.g. gemini-1.5-flash or gemini-1.5-flash-001.
 Show JSON schema{
 "title": "BaseLlm",
 "description": "The BaseLLM class.\n\nAttributes:\n
 model: The name of the LLM, e.g. gemini-1.5-flash or gemini-1.5-flash-001.",
+=======
+The name of the LLM, e.g. gemini-2.5-flash or gemini-2.5-flash-001.
+Show JSON schema{
+"title": "BaseLlm",
+"description": "The BaseLLM class.\n\nAttributes:\n
+model: The name of the LLM, e.g. gemini-2.5-flash or gemini-2.5-flash-001.",
+>>>>>>> dfc6f9a (Initial commit of Nagar Rakshak Agent)
 "type": "object",
 "properties": {
 "model": {
@@ -28289,7 +28301,11 @@ model: The name of the LLM, e.g. gemini-1.5-flash or gemini-1.5-flash-001.",
 Fields:
 model (str)
 field model: str [Required]¶
+<<<<<<< HEAD
 The name of the LLM, e.g. gemini-1.5-flash or gemini-1.5-flash-001.
+=======
+The name of the LLM, e.g. gemini-2.5-flash or gemini-2.5-flash-001.
+>>>>>>> dfc6f9a (Initial commit of Nagar Rakshak Agent)
 classmethod supported_models()¶
 Returns a list of supported models in regex for LlmRegistry.
 Return type:
@@ -28327,7 +28343,11 @@ model: The name of the Gemini model.",
 "type": "object",
 "properties": {
 "model": {
+<<<<<<< HEAD
 "default": "gemini-1.5-flash",
+=======
+"default": "gemini-2.5-flash",
+>>>>>>> dfc6f9a (Initial commit of Nagar Rakshak Agent)
 "title": "Model",
 "type": "string"
 }
@@ -28335,8 +28355,13 @@ model: The name of the Gemini model.",
 }
 Fields:
 model (str)
+<<<<<<< HEAD
 field model: str = 'gemini-1.5-flash'¶
 The name of the LLM, e.g. gemini-1.5-flash or gemini-1.5-flash-001.
+=======
+field model: str = 'gemini-2.5-flash'¶
+The name of the LLM, e.g. gemini-2.5-flash or gemini-2.5-flash-001.
+>>>>>>> dfc6f9a (Initial commit of Nagar Rakshak Agent)
 static supported_models()¶
 Provides the list of supported models.
 Return type:

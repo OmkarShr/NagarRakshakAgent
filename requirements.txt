@@ -1,3 +1,6 @@
 google-adk
+<<<<<<< HEAD
 fpdf2
+=======
+>>>>>>> dfc6f9a (Initial commit of Nagar Rakshak Agent)
 Flask

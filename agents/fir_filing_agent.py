@@ -33,7 +33,11 @@ def create_extractor_agent() -> LlmAgent:
     """Creates an agent whose sole job is to extract an answer from user text."""
     return LlmAgent(
         name="ExtractorAgent",
+<<<<<<< HEAD
         model="gemini-1.5-flash",
+=======
+        model="gemini-2.5-flash",
+>>>>>>> dfc6f9a (Initial commit of Nagar Rakshak Agent)
         instruction="""You are a data extraction component. Your job is to extract the user's answer to a specific question from their message.
         The question you were waiting for an answer to is in the session state key 'last_question'.
         The user's full message is provided as input.
@@ -46,6 +50,7 @@ def create_summarizer_agent() -> LlmAgent:
     """Creates an agent to refine conversational answers into official statements."""
     return LlmAgent(
         name="SummarizerAgent",
+<<<<<<< HEAD
         model="gemini-1.5-flash",
         instruction="""You are a police report assistant. You will be given a JSON object of conversational answers from a user.
         Your task is to review all fields and rewrite them to be concise, formal, and suitable for an official police document.
@@ -56,6 +61,18 @@ def create_summarizer_agent() -> LlmAgent:
         - For example, if 'incident_description' is 'some goon forcefully took my tesla model y', a good output would be 'The victim's vehicle, a Tesla Model Y, was forcefully taken by an assailant.'
         The input JSON is in the session state key `raw_fir_data`.
         You MUST return a valid JSON object with the exact same keys as the input, but with the refined values.""",
+=======
+        model="gemini-2.5-flash",
+        instruction="""You are a JSON transformation service. Your only function is to refine the values within a JSON object according to police standards and return a valid JSON object.
+        The input JSON is in the session state key `raw_fir_data`.
+
+        **RULES:**
+        1.  Your output MUST be a single, valid JSON object.
+        2.  Do NOT add any text, explanation, or markdown formatting like ```json before or after the JSON object.
+        3.  The output JSON object MUST use these exact keys: "victim_full_name", "contact_phone", "incident_type", "incident_datetime", "incident_location_address", "incident_description", "suspect_names", "witness_names_contacts", "property_details", "contact_email".
+
+        Refine the values to be formal and objective. Convert dates and times to a standard format (e.g., YYYY-MM-DD HH:MM:SS). Return ONLY the JSON object.""",
+>>>>>>> dfc6f9a (Initial commit of Nagar Rakshak Agent)
         output_key="refined_fir_data",
     )
 
@@ -122,10 +139,21 @@ class FIRFilingAgent(BaseAgent):
             SESSION_STATE['refined_fir_data'] = ctx.session.state.get('refined_fir_data')
 
         refined_data_str = SESSION_STATE.get('refined_fir_data', json.dumps(raw_fir_data))
+<<<<<<< HEAD
         try:
             refined_data = json.loads(refined_data_str)
         except json.JSONDecodeError:
             logger.error("SummarizerAgent produced invalid JSON. Falling back to raw data.")
+=======
+        # Attempt to clean the JSON string if it's wrapped in markdown
+        if refined_data_str.strip().startswith("```json"):
+            logger.info("SummarizerAgent output contains markdown. Stripping it.")
+            refined_data_str = refined_data_str.strip()[7:-3].strip()
+        try:
+            refined_data = json.loads(refined_data_str)
+        except json.JSONDecodeError:
+            logger.error("SummarizerAgent produced invalid JSON after cleaning. Falling back to raw data.")
+>>>>>>> dfc6f9a (Initial commit of Nagar Rakshak Agent)
             refined_data = raw_fir_data
 
         logger.info(f"[{self.name}] Refined FIR data: {refined_data}")
@@ -150,8 +178,19 @@ class FIRFilingAgent(BaseAgent):
         fir_number = final_fir_record['fir_number']
         logger.info(f"[{self.name}] FIR saved with number: {fir_number}")
 
+<<<<<<< HEAD
         response_text = f"Thank you. Your report has been filed. Your FIR Number is {fir_number}. Would you like a PDF copy of this report? (yes/no)"
         yield Event(author=self.name, content=Content(parts=[Part(text=response_text)]))
         
         SESSION_STATE['final_fir_record'] = final_fir_record
+=======
+        response_text = f"Thank you. Your report has been filed successfully. Your FIR Number is {fir_number}. Is there anything else I can help you with?"
+        yield Event(author=self.name, content=Content(parts=[Part(text=response_text)]))
+        
+        # Clean up the state to allow for a new conversation flow
+        keys_to_clear = [k for k in SESSION_STATE if k != 'greeting_done']
+        for key in keys_to_clear:
+            SESSION_STATE.pop(key)
+
+>>>>>>> dfc6f9a (Initial commit of Nagar Rakshak Agent)
         logger.info(f"[{self.name}] FIR filing process complete.")

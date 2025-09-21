@@ -57,5 +57,38 @@
         "attachments": null,
         "fir_number": "NR-2025-00004",
         "created_at": "2025-09-21T02:24:56.423146"
+<<<<<<< HEAD
+=======
+    },
+    "NR-2025-00005": {
+        "victim_full_name": "Omkar Shrikanth",
+        "contact_phone": "9769068222",
+        "contact_email": "omkar.shrikanth@gmail.com",
+        "incident_type": "My car was stolen",
+        "incident_datetime": "around 8pm yesterday night",
+        "incident_location_address": "at bits goa",
+        "incident_description": "I had gone to meet someone there and someone stole my car fro the parking",
+        "suspect_names": "no",
+        "witness_names_contacts": "kishore nagarajan",
+        "property_details": "12345678",
+        "attachments": null,
+        "fir_number": "NR-2025-00005",
+        "created_at": "2025-09-21T11:59:06.692010"
+    },
+    "NR-2025-00006": {
+        "victim_full_name": "Omkar Shrikanth",
+        "contact_phone": "9769068222",
+        "contact_email": "okmar.ytpremium@gmail.com",
+        "incident_type": "theft",
+        "incident_datetime": "yesterday at around 10 pm",
+        "incident_location_address": "bits goa",
+        "incident_description": "i went to collect somethong from the shop and someone hotwired my car and ran away with it",
+        "suspect_names": "no",
+        "witness_names_contacts": "none",
+        "property_details": "12345678567",
+        "attachments": null,
+        "fir_number": "NR-2025-00006",
+        "created_at": "2025-09-21T12:52:56.100368"
+>>>>>>> dfc6f9a (Initial commit of Nagar Rakshak Agent)
     }
 }
