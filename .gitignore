@@ -2,3 +2,4 @@
 service-account-file.json
 __pycache__/
 *.pyc
+service-account-file.json
