@@ -1,0 +1,3 @@
+google-adk
+fpdf2
+Flask
